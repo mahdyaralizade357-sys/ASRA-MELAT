@@ -5,6 +5,35 @@ Repository: https://github.com/Minevra-co/victoria-like
 License: MIT  
 Copyright: Copyright (c) 2026 Gideon Potok
 
-The repository above was reviewed as a reference for server-authoritative simulation architecture and political-economy mechanics. No source files have been copied into this initial project scaffold. If substantial portions of its code are incorporated later, the applicable MIT copyright and permission notice will be reproduced here and in the relevant distribution materials.
+Files reviewed as implementation references:
+- `server/src/VictoriaLike.Core/Domain/Entities.cs`
+- `server/src/VictoriaLike.Core/Domain/ValueObjects.cs`
+- `server/src/VictoriaLike.Core/Simulation/Systems/PopNeedsStage.cs`
+- `server/src/VictoriaLike.Core/Simulation/Systems/EmploymentAssignmentStage.cs`
+- `server/src/VictoriaLike.Core/Simulation/Systems/FactoryProductionStage.cs`
+- `server/src/VictoriaLike.Core/Simulation/Systems/MarketPricingStage.cs`
+- `server/content/goods.json`
 
-MIT License text: https://github.com/Minevra-co/victoria-like/blob/main/LICENSE
+The Asra Mellat simulation pipeline has been independently adapted to its own domain model and is not a verbatim copy of these source files. The upstream project is distributed under the MIT License; its copyright and permission notice are reproduced below for attribution.
+
+MIT License
+
+Copyright (c) 2026 Gideon Potok
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
