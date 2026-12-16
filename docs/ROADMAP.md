@@ -1,27 +1,32 @@
 # Roadmap
 
 ## Milestone 0 — Foundation
-- [x] Create repository structure and document architecture
-- [x] Add first deterministic economic tick prototype
-- [ ] Add automated unit tests and CI
-- [ ] Add scenario/content schema
+- [x] Repository structure and architecture
+- [x] Deterministic daily tick prototype
+- [x] POP needs baskets and household purchasing
+- [x] RGO and input/output factory production
+- [x] Employment assignment prototype
+- [x] Market supply, demand and adaptive prices
+- [ ] Unit tests and continuous integration
 
 ## Milestone 1 — Political economy
-- [ ] POP needs baskets and household budgets
-- [ ] Employment, wages, unemployment and migration
-- [ ] Goods market with supply, demand, stockpiles and price movement
-- [ ] Farms, mines, workshops and factories
-- [ ] Taxation, treasury and government spending
+- [x] POP needs baskets and household budgets
+- [x] Employment, wages and unemployment signal
+- [x] Goods market with supply, demand and stockpiles
+- [x] Farms, mines and factories (first pass)
+- [x] Taxation and treasury income
+- [ ] State-specific markets, trade and tariffs
+- [ ] Government spending and debt
 
 ## Milestone 2 — Society and state
-- [ ] Literacy, wealth strata and social mobility
+- [ ] Literacy growth and social mobility
 - [ ] Interest groups, political movements and parties
 - [ ] Laws, legitimacy, reform pressure and revolutions
 - [ ] Research and technology
 
 ## Milestone 3 — World simulation
 - [ ] Country/province map data
-- [ ] Trade and diplomacy
+- [ ] Diplomacy and trade agreements
 - [ ] Armies, logistics, wars and peace treaties
 - [ ] Historical start dates and scenario editor
 
