@@ -1,0 +1,17 @@
+[
+  { "id": "grain", "name": "غلات", "basePrice": 1.0, "category": "food" },
+  { "id": "fish", "name": "ماهی", "basePrice": 1.2, "category": "food" },
+  { "id": "iron", "name": "آهن", "basePrice": 2.4, "category": "raw" },
+  { "id": "coal", "name": "زغال‌سنگ", "basePrice": 2.1, "category": "raw" },
+  { "id": "timber", "name": "چوب", "basePrice": 1.8, "category": "raw" },
+  { "id": "cotton", "name": "پنبه", "basePrice": 1.6, "category": "raw" },
+  { "id": "fabric", "name": "پارچه", "basePrice": 2.7, "category": "manufactured" },
+  { "id": "clothes", "name": "پوشاک", "basePrice": 3.2, "category": "consumer" },
+  { "id": "furniture", "name": "مبلمان", "basePrice": 3.6, "category": "consumer" },
+  { "id": "liquor", "name": "نوشیدنی", "basePrice": 2.8, "category": "consumer" },
+  { "id": "tools", "name": "ابزار", "basePrice": 4.5, "category": "industrial" },
+  { "id": "luxury_clothes", "name": "پوشاک لوکس", "basePrice": 8.0, "category": "luxury" },
+  { "id": "luxury_furniture", "name": "مبلمان لوکس", "basePrice": 8.5, "category": "luxury" },
+  { "id": "steel", "name": "فولاد", "basePrice": 5.0, "category": "industrial" },
+  { "id": "cement", "name": "سیمان", "basePrice": 3.0, "category": "industrial" }
+]
