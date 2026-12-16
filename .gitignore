@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+.DS_Store
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
