@@ -8,3 +8,115 @@
 .map-divider{height:1px;background:var(--line);margin:15px 0}
 #world-info{min-height:75px}
 @media(max-width:650px){#world-map{height:310px}}
+
+
+/* ASRA-MELAT grand-strategy interface: original Victorian-era visual language */
+:root{
+ --bg:#111b20;--panel:#1b292e;--line:#53615b;--gold:#c7a568;--text:#e9e1d0;
+ --muted:#a9aa9d;--green:#91b79a;--red:#cf8175;
+ --brass:#a98750;--parchment:#d8c9a8;--deep:#17262b;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -18%,rgba(128,151,134,.22),transparent 52%),
+  linear-gradient(135deg,#10191d,#17252a 55%,#111b20);
+ color:var(--text);font-family:Georgia,"Times New Roman",Tahoma,serif;
+ letter-spacing:.08px;
+}
+.top{
+ min-height:82px;padding:12px 22px;
+ background:linear-gradient(180deg,#26383b,#19282d);
+ border-bottom:2px solid #8e754a;box-shadow:0 3px 14px #0008;
+}
+.brand{gap:13px}.crest{
+ width:49px;height:49px;border-radius:4px;border:1px solid #c5a66c;
+ background:linear-gradient(145deg,#33494a,#17272c);
+ box-shadow:inset 0 0 0 3px #17272c,inset 0 0 0 4px #8e754a;
+ color:#dfc58e;font-size:26px;
+}
+.brand h1{font-family:Georgia,serif;font-variant:small-caps;letter-spacing:1.5px;font-size:23px;color:#e0c58f;text-shadow:0 1px #000}
+.brand small{letter-spacing:.5px;font-size:10px}
+.top-info{padding:7px 16px;border-inline:1px solid #6d624d;min-width:145px}
+.top-info span{font-size:13px;color:#e8dfce}.top-info small{font-size:10px}
+.top-info b{font-size:14px;color:#dfc38b}
+.top-actions{gap:6px}.top-actions label{font-size:11px}
+button,select{font-family:Tahoma,Arial,sans-serif}
+button{
+ border-radius:3px;padding:8px 12px;color:#e8dfce;
+ background:linear-gradient(#34484a,#24363a);
+ border:1px solid #687365;box-shadow:inset 0 1px #ffffff12,0 1px 2px #0005;
+ transition:filter .15s,border-color .15s,transform .15s;
+}
+button:hover{background:linear-gradient(#4b5c52,#304448);border-color:#d0b477;filter:brightness(1.08)}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(#a1844e,#705a36);border-color:#d6bd87;color:#fff4d8}
+select{border-radius:3px;background:#1a2a2e;border-color:#796a4d;color:#e9dfc9}
+.shell{max-width:1700px;padding:14px 18px}
+.kpis{gap:7px}
+.kpi,.panel,.card{
+ border-radius:4px;border:1px solid #58635a;
+ background:linear-gradient(145deg,rgba(40,56,56,.98),rgba(25,39,43,.98));
+ box-shadow:0 2px 7px #0004,inset 0 1px #ffffff0b;
+}
+.kpi{padding:10px 13px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#9c8050}
+.kpi small{font-size:10px;letter-spacing:.35px;color:#b9b6a6}
+.kpi b{font-family:Georgia,serif;font-size:20px;color:#e4d4b1;font-weight:600}
+.columns{gap:10px;grid-template-columns:minmax(320px,.88fr) minmax(0,1.8fr)}
+.panel{padding:12px}
+.panel-head{padding-bottom:9px;border-bottom:1px solid #71674f;margin-bottom:10px}
+.panel h2{font-family:Georgia,serif;font-variant:small-caps;font-size:17px;letter-spacing:.5px;color:#e1c58e}
+.panel-head small{font-size:10px}
+.tabs{
+ gap:3px;padding:6px 5px 9px;margin:-2px -2px 13px;
+ border-bottom:1px solid #9a8053;
+ background:linear-gradient(180deg,#23373a,#1a2b30);
+ position:relative;
+}
+.tabs button{
+ flex:1 1 auto;min-width:68px;padding:10px 9px;
+ border-radius:2px 2px 0 0;border:1px solid transparent;
+ color:#c2bdad;background:transparent;font-size:11px;
+}
+.tabs button.active{
+ color:#f5e5c1;background:linear-gradient(#887047,#5e4d32);
+ border-color:#c3a56e;box-shadow:inset 0 1px #f7e6bd55,0 2px 0 #c6a66b;
+}
+.card{padding:13px;border-color:#626957}
+.card h3{font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.4px;color:#e0c18a}
+.big{font-family:Georgia,serif;color:#e0c18a}
+.metric{border-radius:3px}
+.map{
+ border:1px solid #7d765d;border-radius:3px;
+ background-color:#20383a;background-image:radial-gradient(#81908455 1px,transparent 1px);
+}
+.map-province{border-radius:2px;border:1px solid #77836d}
+.map-province.selected{border:2px solid #e0c18a;background:#6c5938}
+#world-map{border:1px solid #95815c;border-radius:3px;box-shadow:inset 0 0 0 3px #1a292b}
+.map-section-title{
+ font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.8px;
+ font-size:14px;color:#ddc18d;border-bottom:1px solid #74694f;padding-bottom:6px;
+}
+.province-info{color:#ded6c4}.province-info h3{font-family:Georgia,serif;color:#e0c18a}
+.feed{border-inline-start:1px solid #8a754f;padding-inline-start:10px}
+.feed>*{border-radius:2px}
+.modal{background:#050b0dcc;backdrop-filter:blur(3px)}
+.modal-box{
+ background:linear-gradient(145deg,#293b3b,#19282d);border:1px solid #b0925b;
+ border-radius:4px;box-shadow:0 15px 55px #000b,inset 0 0 0 3px #ffffff08;
+}
+.close{border-radius:2px}
+.toast{border:1px solid #b0925b;border-radius:3px;background:#263a3a}
+a{color:#dfc18b}
+hr{border:0;border-top:1px solid #76694d}
+@media(max-width:900px){
+ .top{position:relative}.columns{grid-template-columns:1fr}
+ .kpis{grid-template-columns:repeat(3,1fr)}
+ .left{display:grid;grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:560px){
+ .shell{padding:8px}.top{padding:10px}
+ .brand h1{font-size:19px}.top-info{order:3;min-width:100%;border:0;border-top:1px solid #6d624d;padding:7px 0 0}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{flex:0 0 auto}
+}
