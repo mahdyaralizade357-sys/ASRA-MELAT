@@ -10,36 +10,42 @@ function fresh(){
  return {version:4,y:1836,m:1,treasury:185000,debt:0,gdp:2450000,prestige:21,infamy:0,legitimacy:72,stability:68,standard:24,radicals:13,authority:85,influence:100,literacy:34,unemployment:8.5,research:0,tech:[],laws:['سلطنت مطلقه','اقتصاد مرکانتیلیستی','مالیات سرانه','ارتش حرفه‌ای'],tax:{poor:13,middle:16,rich:19},budget:{education:12,admin:10,military:11,welfare:3},provinces,pops,goods,queue:[],construction:5,army:{regular:54000,reserve:22000,quality:42,morale:72},relations:Object.fromEntries(CN.map(c=>[c[1],{name:c[0],relation:Math.round(Math.random()*35-10),alliance:false,war:false,army:c[2]*600}])),completed:[],events:[{title:'آغاز عصر ملت‌ها',text:'سال ۱۸۳۶ است. پروس در قلب اروپا ایستاده؛ صنعتی‌سازی، اصلاحات و مسئله وحدت آلمان پیش روی دولت قرار دارد.',kind:'story'}],settings:{speed:1}};
 }
 let S=fresh(),tab='overview',selected='berlin';
-let worldMap=null,worldLayer=null,worldSelected=null;
+let worldSelected=null,worldData=null;
 const worldNames={'Germany':'آلمان','France':'فرانسه','Austria':'اتریش','Russian Federation':'روسیه','United Kingdom':'بریتانیا','Poland':'لهستان','Denmark':'دانمارک','Netherlands':'هلند','Belgium':'بلژیک','Sweden':'سوئد','Norway':'نروژ','Spain':'اسپانیا','Italy':'ایتالیا','Ottoman Empire':'امپراتوری عثمانی','United States of America':'ایالات متحده','China':'چین','Japan':'ژاپن','Brazil':'برزیل','India':'هند','Iran':'ایران','Turkey':'ترکیه','Egypt':'مصر'};
+function mapXY(lon,lat){return [((lon+180)/360*1000).toFixed(2),((90-lat)/180*500).toFixed(2)]}
+function ringPath(ring){return ring.map((pt,i)=>{const [x,y]=mapXY(pt[0],pt[1]);return (i?'L':'M')+x+' '+y}).join(' ')+' Z'}
+function geometryPath(g){
+ if(!g)return '';
+ if(g.type==='Polygon')return g.coordinates.map(ringPath).join(' ');
+ if(g.type==='MultiPolygon')return g.coordinates.map(poly=>poly.map(ringPath).join(' ')).join(' ');
+ return '';
+}
 function initWorldMap(){
- const host=$('#world-map');if(!host||worldMap||!window.L)return;
- worldMap=L.map(host,{zoomControl:true,worldCopyJump:true,minZoom:2,maxZoom:7,scrollWheelZoom:true}).setView([25,10],2);
- /* Offline-friendly vector basemap: no third-party tile server or API key. */
- host.style.background='radial-gradient(ellipse at 50% 45%,#29434a 0%,#1b3038 68%,#14252c 100%)';
- L.rectangle([[-85,-180],[85,180]],{stroke:false,fillColor:'#1b3038',fillOpacity:1,interactive:false}).addTo(worldMap);
- const graticule=L.layerGroup();
- for(let lat=-60;lat<=80;lat+=30)L.polyline([[lat,-180],[lat,180]],{color:'#82918a',weight:.45,opacity:.22,interactive:false}).addTo(graticule);
- for(let lon=-150;lon<=180;lon+=30)L.polyline([[-85,lon],[85,lon]],{color:'#82918a',weight:.45,opacity:.22,interactive:false}).addTo(graticule);
- graticule.addTo(worldMap);
- fetch('assets/world-countries-50m.geojson').then(r=>{if(!r.ok)throw Error('map data');return r.json()}).then(data=>{
- worldLayer=L.geoJSON(data,{style:f=>({color:'#b8a477',weight:.65,opacity:.9,fillColor:'#536c68',fillOpacity:.42}),onEachFeature:(f,l)=>{
+ const host=$('#world-map');if(!host||host.dataset.ready)return;host.dataset.ready='1';
+ host.innerHTML='<div class="world-map-loading">در حال بارگذاری نقشه جهان…</div>';
+ fetch('assets/world-countries-50m.geojson').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
+ worldData=data;
+ const paths=data.features.map((f,i)=>{
  const p=f.properties||{},name=p.ADMIN||p.NAME||'کشور',iso=p.ADM0_A3||p.ISO_A3||'';
- l.bindTooltip(name,{sticky:true,direction:'top'});
- l.on('mouseover',()=>l.setStyle({fillColor:'#b99a5c',fillOpacity:.72,weight:1.4}));
- l.on('mouseout',()=>worldLayer.resetStyle(l));
- l.on('click',()=>selectWorldCountry(name,iso,p));
- }}).addTo(worldMap);
- }).catch(()=>{$('#world-info').innerHTML='<span class="bad">دریافت مرزهای نقشه ناموفق بود. اتصال اینترنت را بررسی کن.</span>'});
- setTimeout(()=>worldMap&&worldMap.invalidateSize(),250);
+ return '<path class="world-country" data-country="'+i+'" d="'+geometryPath(f.geometry)+'" fill-rule="evenodd"><title>'+name+'</title></path>';
+ }).join('');
+ host.innerHTML='<svg class="world-svg" viewBox="0 0 1000 500" role="img" aria-label="نقشه کشورهای جهان"><defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#29434a"/><stop offset="1" stop-color="#172c34"/></linearGradient></defs><rect width="1000" height="500" fill="url(#ocean)"/><g class="world-graticule">'+Array.from({length:5},(_,i)=>'<path d="M0 '+(50+i*100)+' H1000"/>').join('')+Array.from({length:11},(_,i)=>'<path d="M'+(i*100)+' 0 V500"/>').join('')+'</g><g class="world-country-layer">'+paths+'</g></svg><div class="world-map-credit">مرز کشورها: Natural Earth · نمایش برداری داخلی</div>';
+ host.querySelectorAll('.world-country').forEach(el=>{
+ const i=Number(el.dataset.country),f=data.features[i],p=f.properties||{};
+ el.addEventListener('click',()=>selectWorldCountry(p.ADMIN||p.NAME||'کشور',p.ADM0_A3||p.ISO_A3||'',p));
+ });
+ }).catch(err=>{
+ host.innerHTML='<div class="world-map-error">فایل نقشه جهان بارگذاری نشد. صفحه را یک بار تازه‌سازی کن.<small>خطا: '+String(err.message||err)+'</small></div>';
+ $('#world-info').innerHTML='<b>نقشه در دسترس نیست</b><small>این خطا لزوماً به معنی قطع بودن اینترنت دستگاه نیست.</small>';
+ });
 }
 function selectWorldCountry(name,iso,p){
  worldSelected=name;
- if(worldLayer)worldLayer.eachLayer(l=>{if(l.feature?.properties?.ADMIN===name)l.setStyle({color:'#f0cc7b',weight:2,fillColor:'#a98443',fillOpacity:.75});else worldLayer.resetStyle(l)});
+ const host=$('#world-map');host.querySelectorAll('.world-country').forEach(el=>el.classList.toggle('selected',worldData?.features[Number(el.dataset.country)]?.properties?.ADMIN===name));
  const fa=worldNames[name]||name,pop=p.POP_EST?N(p.POP_EST):'نامشخص',region=p.REGION_UN||p.CONTINENT||'';
- $('#world-info').innerHTML='<h3>'+fa+'</h3><div class="grid two"><div>جمعیت تخمینی <b>'+pop+'</b></div><div>کد کشور <b>'+iso+'</b></div><div>منطقه <b>'+(region||'—')+'</b></div><div>بازی در سال <b>'+S.y+'</b></div></div><small>مرزهای این لایه مرزهای مرجع معاصر Natural Earth هستند، نه مرزهای تاریخی سال ۱۸۳۶.</small>';
+ $('#world-info').innerHTML='<h3>'+fa+'</h3><div class="grid two"><div>جمعیت تخمینی <b>'+pop+'</b></div><div>کد کشور <b>'+iso+'</b></div><div>منطقه <b>'+(region||'—')+'</b></div><div>بازی در سال <b>'+S.y+'</b></div></div><small>مرزهای این لایه مرجع معاصر Natural Earth هستند، نه مرزهای تاریخی سال ۱۸۳۶.</small>';
  const rel=Object.entries(S.relations).find(([id,r])=>r.name===fa);
- if(rel)$('#world-info').innerHTML+='<div class="buttons"><button onclick="setTab(\'diplomacy\')">مدیریت روابط دیپلماتیک</button><button onclick="diplomatic(\''+rel[0]+'\',\'improve\')">بهبود روابط</button></div>';
+ if(rel)$('#world-info').innerHTML+='<div class="buttons"><button onclick="setTab(\\'diplomacy\\')">مدیریت روابط دیپلماتیک</button><button onclick="diplomatic(\\''+rel[0]+'\\',\\'improve\\')">بهبود روابط</button></div>';
 }
 
 const totalPop=()=>Object.values(S.pops).flat().reduce((a,p)=>a+p.size,0),months=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'],date=()=>months[S.m-1]+' '+S.y;
