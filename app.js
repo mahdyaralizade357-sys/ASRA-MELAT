@@ -15,7 +15,13 @@ const worldNames={'Germany':'آلمان','France':'فرانسه','Austria':'ات
 function initWorldMap(){
  const host=$('#world-map');if(!host||worldMap||!window.L)return;
  worldMap=L.map(host,{zoomControl:true,worldCopyJump:true,minZoom:2,maxZoom:7,scrollWheelZoom:true}).setView([25,10],2);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:19}).addTo(worldMap);
+ /* Offline-friendly vector basemap: no third-party tile server or API key. */
+ host.style.background='radial-gradient(ellipse at 50% 45%,#29434a 0%,#1b3038 68%,#14252c 100%)';
+ L.rectangle([[-85,-180],[85,180]],{stroke:false,fillColor:'#1b3038',fillOpacity:1,interactive:false}).addTo(worldMap);
+ const graticule=L.layerGroup();
+ for(let lat=-60;lat<=80;lat+=30)L.polyline([[lat,-180],[lat,180]],{color:'#82918a',weight:.45,opacity:.22,interactive:false}).addTo(graticule);
+ for(let lon=-150;lon<=180;lon+=30)L.polyline([[-85,lon],[85,lon]],{color:'#82918a',weight:.45,opacity:.22,interactive:false}).addTo(graticule);
+ graticule.addTo(worldMap);
  fetch('assets/world-countries-50m.geojson').then(r=>{if(!r.ok)throw Error('map data');return r.json()}).then(data=>{
  worldLayer=L.geoJSON(data,{style:f=>({color:'#b8a477',weight:.65,opacity:.9,fillColor:'#536c68',fillOpacity:.42}),onEachFeature:(f,l)=>{
  const p=f.properties||{},name=p.ADMIN||p.NAME||'کشور',iso=p.ADM0_A3||p.ISO_A3||'';
