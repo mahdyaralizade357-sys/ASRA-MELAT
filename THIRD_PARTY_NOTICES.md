@@ -37,3 +37,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## World country boundaries
+- Repository: https://github.com/BenPortner/geojson-atlas
+- Dataset: Natural Earth 1:50m world country boundaries (GeoJSON)
+- License: CC0 1.0 Universal (public domain)
+- Source file: https://github.com/BenPortner/geojson-atlas/blob/main/geojson/natural_earth/world/50m/ne_50m_admin_0_countries.geojson
+- The GeoJSON dataset is included locally at `assets/world-countries-50m.geojson`. Map rendering uses Leaflet 1.9.4 and CARTO dark basemap tiles; Leaflet is BSD-2-Clause and CARTO basemap attribution is shown in-map.
