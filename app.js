@@ -10,6 +10,32 @@ function fresh(){
  return {version:4,y:1836,m:1,treasury:185000,debt:0,gdp:2450000,prestige:21,infamy:0,legitimacy:72,stability:68,standard:24,radicals:13,authority:85,influence:100,literacy:34,unemployment:8.5,research:0,tech:[],laws:['سلطنت مطلقه','اقتصاد مرکانتیلیستی','مالیات سرانه','ارتش حرفه‌ای'],tax:{poor:13,middle:16,rich:19},budget:{education:12,admin:10,military:11,welfare:3},provinces,pops,goods,queue:[],construction:5,army:{regular:54000,reserve:22000,quality:42,morale:72},relations:Object.fromEntries(CN.map(c=>[c[1],{name:c[0],relation:Math.round(Math.random()*35-10),alliance:false,war:false,army:c[2]*600}])),completed:[],events:[{title:'آغاز عصر ملت‌ها',text:'سال ۱۸۳۶ است. پروس در قلب اروپا ایستاده؛ صنعتی‌سازی، اصلاحات و مسئله وحدت آلمان پیش روی دولت قرار دارد.',kind:'story'}],settings:{speed:1}};
 }
 let S=fresh(),tab='overview',selected='berlin';
+let worldMap=null,worldLayer=null,worldSelected=null;
+const worldNames={'Germany':'آلمان','France':'فرانسه','Austria':'اتریش','Russian Federation':'روسیه','United Kingdom':'بریتانیا','Poland':'لهستان','Denmark':'دانمارک','Netherlands':'هلند','Belgium':'بلژیک','Sweden':'سوئد','Norway':'نروژ','Spain':'اسپانیا','Italy':'ایتالیا','Ottoman Empire':'امپراتوری عثمانی','United States of America':'ایالات متحده','China':'چین','Japan':'ژاپن','Brazil':'برزیل','India':'هند','Iran':'ایران','Turkey':'ترکیه','Egypt':'مصر'};
+function initWorldMap(){
+ const host=$('#world-map');if(!host||worldMap||!window.L)return;
+ worldMap=L.map(host,{zoomControl:true,worldCopyJump:true,minZoom:2,maxZoom:7,scrollWheelZoom:true}).setView([25,10],2);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:19}).addTo(worldMap);
+ fetch('assets/world-countries-50m.geojson').then(r=>{if(!r.ok)throw Error('map data');return r.json()}).then(data=>{
+ worldLayer=L.geoJSON(data,{style:f=>({color:'#b8a477',weight:.65,opacity:.9,fillColor:'#536c68',fillOpacity:.42}),onEachFeature:(f,l)=>{
+ const p=f.properties||{},name=p.ADMIN||p.NAME||'کشور',iso=p.ADM0_A3||p.ISO_A3||'';
+ l.bindTooltip(name,{sticky:true,direction:'top'});
+ l.on('mouseover',()=>l.setStyle({fillColor:'#b99a5c',fillOpacity:.72,weight:1.4}));
+ l.on('mouseout',()=>worldLayer.resetStyle(l));
+ l.on('click',()=>selectWorldCountry(name,iso,p));
+ }}).addTo(worldMap);
+ }).catch(()=>{$('#world-info').innerHTML='<span class="bad">دریافت مرزهای نقشه ناموفق بود. اتصال اینترنت را بررسی کن.</span>'});
+ setTimeout(()=>worldMap&&worldMap.invalidateSize(),250);
+}
+function selectWorldCountry(name,iso,p){
+ worldSelected=name;
+ if(worldLayer)worldLayer.eachLayer(l=>{if(l.feature?.properties?.ADMIN===name)l.setStyle({color:'#f0cc7b',weight:2,fillColor:'#a98443',fillOpacity:.75});else worldLayer.resetStyle(l)});
+ const fa=worldNames[name]||name,pop=p.POP_EST?N(p.POP_EST):'نامشخص',region=p.REGION_UN||p.CONTINENT||'';
+ $('#world-info').innerHTML='<h3>'+fa+'</h3><div class="grid two"><div>جمعیت تخمینی <b>'+pop+'</b></div><div>کد کشور <b>'+iso+'</b></div><div>منطقه <b>'+(region||'—')+'</b></div><div>بازی در سال <b>'+S.y+'</b></div></div><small>مرزهای این لایه مرزهای مرجع معاصر Natural Earth هستند، نه مرزهای تاریخی سال ۱۸۳۶.</small>';
+ const rel=Object.entries(S.relations).find(([id,r])=>r.name===fa);
+ if(rel)$('#world-info').innerHTML+='<div class="buttons"><button onclick="setTab(\'diplomacy\')">مدیریت روابط دیپلماتیک</button><button onclick="diplomatic(\''+rel[0]+'\',\'improve\')">بهبود روابط</button></div>';
+}
+
 const totalPop=()=>Object.values(S.pops).flat().reduce((a,p)=>a+p.size,0),months=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'],date=()=>months[S.m-1]+' '+S.y;
 function bi(k,l){return ({farm:190,mine:430,textile:650,steel:820,tools:720,arms:880,port:160,lumber:260})[k]*l||0}
 function income(){let tax=0;Object.values(S.pops).flat().forEach(p=>tax+=p.size*p.wealth*.0007*(S.tax[p.type==='سرمایه‌داران'?'rich':(['کارمندان','صنعتگران'].includes(p.type)?'middle':'poor')]/100));return tax+S.provinces.reduce((a,p)=>a+p.buildings.reduce((v,b)=>v+bi(b[0],b[1]),0),0)+Object.values(S.goods).reduce((a,g)=>a+Math.max(0,g.supply-g.demand)*g.price*.00002,0)}
@@ -81,4 +107,4 @@ function save(show){localStorage.setItem('asra-mellat-save',JSON.stringify(S));i
 function load(){let x=localStorage.getItem('asra-mellat-save');if(!x)return notify('ذخیره‌ای پیدا نشد');try{let q=JSON.parse(x);if(q.version!==4)throw Error();S=q;render();notify('بازی بارگذاری شد')}catch(e){notify('ذخیره با نسخه فعلی سازگار نیست')}}
 function reset(){if(confirm('تمام پیشرفت پاک شود و بازی از ۱۸۳۶ شروع شود؟')){S=fresh();selected='berlin';render();save(false)}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));$('#next').addEventListener('click',advance);$('#save').addEventListener('click',()=>save());$('#load').addEventListener('click',load);$('#reset').addEventListener('click',reset);$('#speed').addEventListener('change',e=>S.settings.speed=+e.target.value);$('#modal-close').addEventListener('click',closeModal);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-S=fresh();try{let q=JSON.parse(localStorage.getItem('asra-mellat-save'));if(q?.version===4)S=q}catch(e){}render();
+S=fresh();try{let q=JSON.parse(localStorage.getItem('asra-mellat-save'));if(q?.version===4)S=q}catch(e){}render();initWorldMap();
