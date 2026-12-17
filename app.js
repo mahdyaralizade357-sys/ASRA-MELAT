@@ -15,7 +15,7 @@ const worldNames={'Germany':'آلمان','France':'فرانسه','Austria':'ات
 function initWorldMap(){
  const host=$('#world-map');if(!host||worldMap||!window.L)return;
  worldMap=L.map(host,{zoomControl:true,worldCopyJump:true,minZoom:2,maxZoom:7,scrollWheelZoom:true}).setView([25,10],2);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:19}).addTo(worldMap);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:19}).addTo(worldMap);
  fetch('assets/world-countries-50m.geojson').then(r=>{if(!r.ok)throw Error('map data');return r.json()}).then(data=>{
  worldLayer=L.geoJSON(data,{style:f=>({color:'#b8a477',weight:.65,opacity:.9,fillColor:'#536c68',fillOpacity:.42}),onEachFeature:(f,l)=>{
  const p=f.properties||{},name=p.ADMIN||p.NAME||'کشور',iso=p.ADM0_A3||p.ISO_A3||'';
